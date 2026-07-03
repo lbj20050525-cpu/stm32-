@@ -1,0 +1,30 @@
+import os
+from building import *
+
+cwd = GetCurrentDir()
+project = os.path.dirname(cwd)
+
+src = [
+    'board.c',
+    'drv_clk.c',
+    'drv_common.c',
+    'drv_gpio.c',
+]
+
+CPPPATH = [
+    cwd,
+    os.path.join(cwd, 'include'),
+    os.path.join(cwd, 'include', 'config'),
+    project,
+    os.path.join(project, 'libraries', 'CMSIS', 'Device', 'ST', 'STM32G4xx', 'Include'),
+    os.path.join(project, 'libraries', 'CMSIS', 'Include'),
+    os.path.join(project, 'libraries', 'STM32G4xx_HAL_Driver', 'Inc'),
+    os.path.join(project, 'libraries', 'STM32G4xx_HAL_Driver', 'Inc', 'Legacy'),
+    os.path.join(project, 'rt-thread', 'include'),
+]
+
+group = DefineGroup('Board', src, depend=[''], CPPPATH=CPPPATH,
+                    CPPDEFINES=['USE_HAL_DRIVER', 'STM32G474xx',
+                                'SOC_FAMILY_STM32', 'SOC_SERIES_STM32G4'])
+
+Return('group')

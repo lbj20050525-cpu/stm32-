@@ -1,0 +1,30 @@
+import os
+from building import *
+
+cwd = GetCurrentDir()
+project = os.path.dirname(cwd)
+src = (Glob('*.c') + Glob('algorithm/*.c') +
+       Glob('drivers/*.c') + Glob('hardware/*.c'))
+
+CPPPATH = [
+    cwd,
+    os.path.join(cwd, 'algorithm'),
+    os.path.join(cwd, 'drivers'),
+    os.path.join(cwd, 'hardware'),
+    project,
+    os.path.join(project, 'drivers'),
+    os.path.join(project, 'drivers', 'include'),
+    os.path.join(project, 'drivers', 'include', 'config'),
+    os.path.join(project, 'libraries', 'CMSIS', 'Device', 'ST', 'STM32G4xx', 'Include'),
+    os.path.join(project, 'libraries', 'CMSIS', 'Include'),
+    os.path.join(project, 'libraries', 'STM32G4xx_HAL_Driver', 'Inc'),
+    os.path.join(project, 'libraries', 'STM32G4xx_HAL_Driver', 'Inc', 'Legacy'),
+    os.path.join(project, 'rt-thread', 'include'),
+    os.path.join(project, 'rt-thread', 'libcpu', 'arm', 'cortex-m4'),
+]
+
+group = DefineGroup('Applications', src, depend=[''], CPPPATH=CPPPATH,
+                    CPPDEFINES=['USE_HAL_DRIVER', 'STM32G474xx',
+                                'SOC_FAMILY_STM32', 'SOC_SERIES_STM32G4'])
+
+Return('group')
